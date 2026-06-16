@@ -2,11 +2,16 @@
 /*
  * MikroTik RouterBOARD Metal 52 ac (RBMetalG-52SHPacn)
  *
+ * Built for OpenWrt 22.03.4 (Linux 5.10, ath79). This release defaults to the
+ * Candela Tech ath10k-ct driver + CT firmware, which has the working monitor /
+ * packet-injection path on the QCA9887 (the reason this variant targets 22.03
+ * instead of a newer mainline-ath10k release).
+ *
  *   SoC      : Qualcomm Atheros QCA9556 (ath79, mipsbe, 720 MHz)
  *   RAM      : 64 MB,  Flash: 16 MB SPI NOR (ISSI IS25LP128)
  *   Ethernet : 1x GbE, AR8033 SGMII PHY on bit-banged MDIO (gpio 11/12)
  *   WiFi     : single dual-band 1x1 PCIe QCA9889 (driven as QCA9887 by
- *              ath10k), 2.4 + 5 GHz, one chain via external amplifier;
+ *              ath10k-ct), 2.4 + 5 GHz, one chain via external amplifier;
  *              SoC wmac unused.
  *
  * GPIO map verified live on hardware:
@@ -196,7 +201,7 @@
 					read-only;
 				};
 
-				hard_config {
+				hard_config: hard_config {
 					read-only;
 				};
 
@@ -212,6 +217,7 @@
 				};
 
 				soft_config {
+					label = "soft_config";
 				};
 			};
 

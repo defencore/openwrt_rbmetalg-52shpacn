@@ -1,6 +1,6 @@
 --- a/target/linux/ath79/mikrotik/base-files/etc/board.d/02_network
 +++ b/target/linux/ath79/mikrotik/base-files/etc/board.d/02_network
-@@ -33,6 +33,7 @@
+@@ -20,6 +20,7 @@ ath79_setup_interfaces()
  	mikrotik,routerboard-mapl-2nd|\
  	mikrotik,routerboard-sxt-5nd-r2|\
  	mikrotik,routerboard-wap-2nd|\
@@ -8,14 +8,11 @@
  	mikrotik,routerboard-wap-g-5hact2hnd|\
  	mikrotik,routerboard-wapr-2nd)
  		ucidef_set_interface_lan "eth0"
-@@ -102,6 +103,10 @@
- 		ucidef_set_network_device_mac "lan4" "$(macaddr_add $mac_base 4)"
- 		ucidef_set_network_device_mac "lan5" "$(macaddr_add $mac_base 5)"
- 		;;
-+	mikrotik,routerboard-metal-52ac)
-+		label_mac=$mac_base
-+		ucidef_set_network_device_mac "eth0" "$mac_base"
-+		;;
- 	*)
+@@ -59,6 +60,7 @@ ath79_setup_macs()
+ 	mikrotik,routerboard-mapl-2nd|\
+ 	mikrotik,routerboard-sxt-5nd-r2|\
+ 	mikrotik,routerboard-wap-2nd|\
++	mikrotik,routerboard-metal-52ac|\
+ 	mikrotik,routerboard-wap-g-5hact2hnd|\
+ 	mikrotik,routerboard-wapr-2nd)
  		label_mac="$mac_base"
- 		wan_mac="$mac_base"

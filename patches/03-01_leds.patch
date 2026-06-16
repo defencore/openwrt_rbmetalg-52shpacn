@@ -1,6 +1,6 @@
 --- a/target/linux/ath79/mikrotik/base-files/etc/board.d/01_leds
 +++ b/target/linux/ath79/mikrotik/base-files/etc/board.d/01_leds
-@@ -66,6 +66,9 @@
+@@ -47,6 +47,9 @@ mikrotik,routerboard-sxt-5nd-r2)
  	ucidef_set_led_rssi "rssimediumhigh" "rssimediumhigh" "green:rssimediumhigh" "wlan0" "60" "100"
  	ucidef_set_led_rssi "rssihigh" "rssihigh" "green:rssihigh" "wlan0" "80" "100"
  	;;

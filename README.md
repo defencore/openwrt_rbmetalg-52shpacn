@@ -1,4 +1,12 @@
-# OpenWrt 25.12.4 for MikroTik Metal 52 ac (RBMetalG-52SHPacn)
+# OpenWrt 22.03.4 for MikroTik Metal 52 ac (RBMetalG-52SHPacn)
+
+> **This is the `openwrt-22.03.4` branch.** It targets OpenWrt 22.03.4
+> (Linux 5.10) specifically because that release builds the QCA9887 radio with
+> the **Candela Tech `ath10k-ct` driver + CT firmware**, which has the working
+> monitor-mode / packet-injection path. Newer mainline-ath10k releases (e.g.
+> the 25.12.4 build on `main`) inject poorly on this chip. Everything else —
+> the ZT2046Q voltage/temperature sensor, LEDs, beeper, Ethernet — is the same
+> as `main`, re-based onto the 22.03.4 tree.
 
 <img width="3692" height="1063" alt="1190_hi_res" src="https://github.com/user-attachments/assets/1707d9e1-7594-4b76-bc65-3e24bccce30f" />
 https://mikrotik.com/product/RBMetalG-52SHPacn
@@ -28,19 +36,19 @@ sudo apt install build-essential clang flex bison g++ gawk \
 ```
 ---
 
-## 2. Get the exact 25.12.4 tree
+## 2. Get the exact 22.03.4 tree
 ``` bash
-# openwrt v25.12.4
+# openwrt v22.03.4
 git clone https://github.com/openwrt/openwrt
 cd openwrt
-git checkout v25.12.4    # pin to the release, not main
+git checkout v22.03.4    # pin to the release, not main
 ```
 
 ---
 ## 3. Apply this bundle
 
 ``` bash
-git clone https://github.com/defencore/openwrt_rbmetalg-52shpacn
+git clone -b openwrt-22.03.4 https://github.com/defencore/openwrt_rbmetalg-52shpacn
 metal_52ac=$(realpath openwrt_rbmetalg-52shpacn/)
 
 
@@ -85,24 +93,29 @@ applied hunks and prompt to reverse them.
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
-make menuconfig
-#   Target System            -> Atheros ATH79
-#   Subtarget                -> MikroTik devices
-#   Target Profile           -> MikroTik RouterBOARD Metal 52 ac
-#   Kernel modules  --->
-#     SPI Support  --->
-#       <*> kmod-spi-dev
-#     Wireless Drivers  --->
-#       [*] Enable LED support
-#       < > kmod-ath9k
-#   Utilities  --->
-#     <*> spi-tools
+# The device entry already pulls everything this board needs
+# (kmod-ath10k-ct-smallbuffers + ath10k-firmware-qca9887-ct for injection,
+# rssileds, gpiod-tools, kmod-spi-dev, spi-tools, and -kmod-ath9k to drop the
+# unused SoC radio), so a plain defconfig is enough:
+make defconfig
+#
+# Optional: open the menu to review / add packages
+#   make menuconfig
+#   Target System   -> Atheros ATH79
+#   Subtarget       -> MikroTik devices
+#   Target Profile  -> MikroTik RouterBOARD Metal 52 ac
 
 # force the DTB to rebuild after DTS/patch changes
 make target/linux/clean
 # on error, for a readable log: make -j1 V=s
 make -j$(nproc)
 ```
+
+> The radio uses the **ath10k-ct** driver. To put it into monitor mode for
+> capture/injection: `iw phy phy0 interface add mon0 type monitor`, then
+> `ip link set mon0 up`. If a driver-level crypto offload ever interferes with
+> injected frames, `echo "options ath10k_core nohwcrypt=1" >
+> /etc/modules.d/ath10k-ct-nohwcrypt` and reboot.
 
 Output in `bin/targets/ath79/mikrotik/`:
 - `openwrt-ath79-mikrotik-mikrotik_routerboard-metal-52ac-initramfs-kernel.bin` - netboot (RAM) image.
@@ -129,7 +142,7 @@ Power-cycle the router (or hold Reset until the file is sent). OpenWrt comes up 
 
 ---
 ## 6. Flash
-Dropbear in 25.12 has no sftp-server, so use scp -O:
+Dropbear has no sftp-server, so force the legacy SCP protocol with `-O`:
 ``` bash
 scp -O openwrt-ath79-mikrotik-mikrotik_routerboard-metal-52ac-squashfs-sysupgrade.bin root@192.168.1.1:/tmp/
 ssh root@192.168.1.1

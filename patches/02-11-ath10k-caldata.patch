@@ -1,6 +1,6 @@
 --- a/target/linux/ath79/mikrotik/base-files/etc/hotplug.d/firmware/11-ath10k-caldata
 +++ b/target/linux/ath79/mikrotik/base-files/etc/hotplug.d/firmware/11-ath10k-caldata
-@@ -16,6 +16,7 @@
+@@ -15,6 +15,7 @@ case "$FIRMWARE" in
  	mikrotik,routerboard-951ui-2nd|\
  	mikrotik,routerboard-952ui-5ac2nd|\
  	mikrotik,routerboard-962uigs-5hact2hnt|\

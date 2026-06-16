@@ -10,10 +10,10 @@ It must be built against the **exact** kernel that runs on the router, using
 the OpenWrt toolchain:
 
 ```sh
-OW=~/openwrt                       # your OpenWrt 25.12.4 tree (see top-level README)
+OW=~/openwrt                       # your OpenWrt 22.03.4 tree (see top-level README)
 export STAGING_DIR=$OW/staging_dir
-export PATH=$STAGING_DIR/toolchain-mips_24kc_gcc-14.3.0_musl/bin:$PATH
-KDIR=$OW/build_dir/target-mips_24kc_musl/linux-ath79_mikrotik/linux-6.12.87
+export PATH=$STAGING_DIR/toolchain-mips_24kc_gcc-11.2.0_musl/bin:$PATH
+KDIR=$OW/build_dir/target-mips_24kc_musl/linux-ath79_mikrotik/linux-5.10.176
 
 make KDIR=$KDIR
 ```
